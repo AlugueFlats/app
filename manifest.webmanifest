@@ -1,11 +1,11 @@
-{
+﻿{
   "name": "Painel Alugue Flats",
   "short_name": "Painel",
   "description": "Painel do dia da equipe Alugue Flats Rio Quente",
   "lang": "pt-BR",
-  "id": "/",
-  "start_url": "/",
-  "scope": "/",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
