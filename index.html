@@ -35,7 +35,7 @@ html,body{margin:0;height:100%;background:#fff;font:16px/1.5 system-ui,sans-seri
 <div id="cfg">
   <img src="icon-192.png" alt="Alugue Flats">
   <h1>Painel da equipe</h1>
-  <p>Cole aqui o link de instalação que o William mandou (só na primeira vez).</p>
+  <p>Cole aqui o link de instalação que o William mandou ou o link do painel que você já usa (só na primeira vez).</p>
   <input id="lk" placeholder="https://app.alugueflats.com/#p=..." autocomplete="off" autocapitalize="none">
   <button id="ok">Abrir o painel</button>
   <div id="msg"></div>
@@ -46,7 +46,7 @@ html,body{margin:0;height:100%;background:#fff;font:16px/1.5 system-ui,sans-seri
 const K='painel-id', BASE='https://script.google.com/macros/s/', RE=/^AKfyc[A-Za-z0-9_\-]{30,}$/;
 const ler=()=>{try{return localStorage.getItem(K)||''}catch(e){return ''}};
 const gravar=v=>{try{localStorage.setItem(K,v)}catch(e){}};
-const daHash=t=>{const m=/[#&]p=([A-Za-z0-9_\-]+)/.exec(t||'');return m&&RE.test(m[1])?m[1]:''};
+const daHash=t=>{const m=/[#&]p=([A-Za-z0-9_\-]+)/.exec(t||'')||/\/macros\/s\/([A-Za-z0-9_\-]+)/.exec(t||'');return m&&RE.test(m[1])?m[1]:''};
 let id=daHash(location.hash);
 if(id){gravar(id);history.replaceState(null,'',location.pathname);}else id=ler();
 const abrir=v=>{
