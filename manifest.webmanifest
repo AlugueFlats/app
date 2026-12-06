@@ -14,5 +14,10 @@
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Calculadora", "short_name": "Calculadora", "url": "./?aba=cotacao", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Onde está?", "short_name": "Onde está?", "url": "./?aba=busca", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Agora", "short_name": "Agora", "url": "./?aba=agora", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }

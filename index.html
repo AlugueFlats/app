@@ -27,6 +27,9 @@ html,body{margin:0;height:100%;background:#fff;font:16px/1.5 system-ui,sans-seri
 #carr{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#fff;z-index:2;transition:opacity .3s}
 #carr img{width:96px;height:96px}
 #carr.sai{opacity:0;pointer-events:none}
+#semnet{display:none;position:fixed;inset:0;z-index:3;background:#fff;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
+#semnet img{width:96px;height:96px}#semnet b{font-size:20px}#semnet span{color:#555}
+#semnet button{font-size:16px;padding:12px 18px;border:0;border-radius:8px;background:#0f6aa8;color:#fff}
 </style></head><body>
 <div id="carr"><img src="icon-192.png" alt=""><div>Abrindo o painel…</div></div>
 <div id="cfg">
@@ -37,6 +40,7 @@ html,body{margin:0;height:100%;background:#fff;font:16px/1.5 system-ui,sans-seri
   <button id="ok">Abrir o painel</button>
   <div id="msg"></div>
 </div>
+<div id="semnet"><img src="icon-192.png" alt=""><b>Sem internet</b><span>O painel abre sozinho quando a internet voltar.</span><button onclick="location.reload()">Tentar de novo</button></div>
 <button id="inst">📲 Instalar o app do painel</button>
 <script>{
 const K='painel-id', BASE='https://script.google.com/macros/s/', RE=/^AKfyc[A-Za-z0-9_\-]{30,}$/;
@@ -48,12 +52,18 @@ if(id){gravar(id);history.replaceState(null,'',location.pathname);}else id=ler()
 const abrir=v=>{
   const f=document.createElement('iframe');f.id='f';f.title='Painel do dia';
   f.allow='clipboard-write; clipboard-read; fullscreen';
-  f.src=BASE+v+'/exec';
+  const aba=(/[?&]aba=([a-z]+)/.exec(location.search)||[])[1]||'';
+  f.src=BASE+v+'/exec'+(aba?'?aba='+aba:'');
+  if(aba) history.replaceState(null,'',location.pathname);
   f.addEventListener('load',()=>document.getElementById('carr').classList.add('sai'));
   setTimeout(()=>document.getElementById('carr').classList.add('sai'),15000);
   document.body.appendChild(f);
 };
-if(id){abrir(id);}else{
+const semNet=document.getElementById('semnet');
+if(id&&!navigator.onLine){
+  document.getElementById('carr').classList.add('sai');semNet.style.display='flex';
+  window.addEventListener('online',()=>{semNet.style.display='none';abrir(id);},{once:true});
+}else if(id){abrir(id);}else{
   document.getElementById('carr').classList.add('sai');
   document.getElementById('cfg').style.display='block';
   document.getElementById('ok').addEventListener('click',()=>{
