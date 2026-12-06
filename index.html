@@ -53,7 +53,8 @@ const abrir=v=>{
   const f=document.createElement('iframe');f.id='f';f.title='Painel do dia';
   f.allow='clipboard-write; clipboard-read; fullscreen';
   const aba=(/[?&]aba=([a-z]+)/.exec(location.search)||[])[1]||'';
-  f.src=BASE+v+'/exec'+(aba?'?aba='+aba:'');
+  const ir=(/[?&]ir=([^&#]+)/.exec(location.search)||[])[1]||'';
+  f.src=BASE+v+'/exec'+(aba?'?aba='+aba+(ir?'&ir='+ir:''):'');
   if(aba) history.replaceState(null,'',location.pathname);
   f.addEventListener('load',()=>document.getElementById('carr').classList.add('sai'));
   setTimeout(()=>document.getElementById('carr').classList.add('sai'),15000);
@@ -72,6 +73,9 @@ if(id&&!navigator.onLine){
     gravar(v);document.getElementById('cfg').style.display='none';abrir(v);
   });
 }
+// número no ícone do app: o painel (Google) manda a contagem da 1ª aba
+window.addEventListener('message',e=>{ if(!/.(googleusercontent|google).com$/.test(new URL(e.origin).hostname)) return; const n=e.data&&e.data.painelBadge; if(typeof n!=='number') return;
+  try{ if(n>0&&navigator.setAppBadge) navigator.setAppBadge(n); else if(navigator.clearAppBadge) navigator.clearAppBadge(); }catch(x){} });
 let ev=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;const b=document.getElementById('inst');b.style.display='block';setTimeout(()=>b.style.display='none',20000);});
 document.getElementById('inst').addEventListener('click',async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(e){};ev=null;document.getElementById('inst').style.display='none';});
