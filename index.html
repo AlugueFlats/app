@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6aa8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Painel">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Painel</title>
+<style>
+/* Casca do app do painel da equipe Alugue Flats. Não tem dado nenhum nem o endereço do painel:
+   o endereço chega pelo link pessoal de instalação (#p=...) e fica só neste aparelho. */
+html,body{margin:0;height:100%;background:#fff;font:16px/1.5 system-ui,sans-serif;color:#151515}
+#f{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:#fff}
+#cfg{display:none;max-width:420px;margin:0 auto;padding:40px 20px;text-align:center}
+#cfg img{width:120px;height:120px}
+#cfg h1{font-size:22px;margin:12px 0 6px}
+#cfg p{color:#555;margin:0 0 16px}
+#cfg input{width:100%;font-size:16px;padding:12px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+#cfg button,#inst{margin-top:12px;font-size:16px;padding:12px 18px;border:0;border-radius:8px;background:#0f6aa8;color:#fff;width:100%}
+#msg{color:#b00020;min-height:1.5em;margin-top:8px}
+#inst{display:none;position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));width:auto;z-index:5;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#carr{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#fff;z-index:2;transition:opacity .3s}
+#carr img{width:96px;height:96px}
+#carr.sai{opacity:0;pointer-events:none}
+</style></head><body>
+<div id="carr"><img src="icon-192.png" alt=""><div>Abrindo o painel…</div></div>
+<div id="cfg">
+  <img src="icon-192.png" alt="Alugue Flats">
+  <h1>Painel da equipe</h1>
+  <p>Cole aqui o link de instalação que o William mandou (só na primeira vez).</p>
+  <input id="lk" placeholder="https://app.alugueflats.com/#p=..." autocomplete="off" autocapitalize="none">
+  <button id="ok">Abrir o painel</button>
+  <div id="msg"></div>
+</div>
+<button id="inst">📲 Instalar o app do painel</button>
+<script>{
+const K='painel-id', BASE='https://script.google.com/macros/s/', RE=/^AKfyc[A-Za-z0-9_\-]{30,}$/;
+const ler=()=>{try{return localStorage.getItem(K)||''}catch(e){return ''}};
+const gravar=v=>{try{localStorage.setItem(K,v)}catch(e){}};
+const daHash=t=>{const m=/[#&]p=([A-Za-z0-9_\-]+)/.exec(t||'');return m&&RE.test(m[1])?m[1]:''};
+let id=daHash(location.hash);
+if(id){gravar(id);history.replaceState(null,'',location.pathname);}else id=ler();
+const abrir=v=>{
+  const f=document.createElement('iframe');f.id='f';f.title='Painel do dia';
+  f.allow='clipboard-write; clipboard-read; fullscreen';
+  f.src=BASE+v+'/exec';
+  f.addEventListener('load',()=>document.getElementById('carr').classList.add('sai'));
+  setTimeout(()=>document.getElementById('carr').classList.add('sai'),15000);
+  document.body.appendChild(f);
+};
+if(id){abrir(id);}else{
+  document.getElementById('carr').classList.add('sai');
+  document.getElementById('cfg').style.display='block';
+  document.getElementById('ok').addEventListener('click',()=>{
+    const v=daHash(document.getElementById('lk').value.trim());
+    if(!v){document.getElementById('msg').textContent='Esse não é o link de instalação. Confira com o William.';return;}
+    gravar(v);document.getElementById('cfg').style.display='none';abrir(v);
+  });
+}
+let ev=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;const b=document.getElementById('inst');b.style.display='block';setTimeout(()=>b.style.display='none',20000);});
+document.getElementById('inst').addEventListener('click',async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(e){};ev=null;document.getElementById('inst').style.display='none';});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+}</script>
+</body></html>
