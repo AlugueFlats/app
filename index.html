@@ -51,7 +51,7 @@ let id=daHash(location.hash);
 if(id){gravar(id);history.replaceState(null,'',location.pathname);}else id=ler();
 const abrir=v=>{
   const f=document.createElement('iframe');f.id='f';f.title='Painel do dia';
-  f.allow='clipboard-write; clipboard-read; fullscreen; microphone';
+  f.allow='clipboard-write; clipboard-read; fullscreen; microphone; web-share';
   const aba=(/[?&]aba=([a-z]+)/.exec(location.search)||[])[1]||'';
   const ir=(/[?&]ir=([^&#]+)/.exec(location.search)||[])[1]||'';
   f.src=BASE+v+'/exec'+(aba?'?aba='+aba+(ir?'&ir='+ir:''):'');
